@@ -11,14 +11,16 @@ const PORT = process.env.PORT || 5000;
 
 // REPLACE app.use(cors()) with this entire block:
 app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", "https://blogit-backend-8ty7.onrender.com");
+  res.header("Access-Control-Allow-Origin", "https://blogit-cqxb.onrender.com");
   res.header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH , DELETE, OPTIONS");
   res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
   
   // This is the CRITICAL part for the "Preflight" error
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Origin', 'https://blogit-cqxb.onrender.com');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE');
+    return res.status(200).json({});
+}
   
   next();
 });
