@@ -1,0 +1,50 @@
+import PostMessage from '../models/postMessage.js';
+import mongoose from 'mongoose';
+
+// This function will FETCH all blogs from the database
+export const getPosts = async (req, res) => { 
+    try {
+        const postMessages = await PostMessage.find();
+        res.status(200).json(postMessages);
+    } catch (error) {
+        res.status(404).json({ message: error.message });
+    }
+}
+
+// This function will SAVE a new blog to the database
+export const createPost = async (req, res) => {
+    const post = req.body;
+
+    // We create a new post using the model from Step 1
+    const newPostMessage = new PostMessage({ ...post, createdAt: new Date().toISOString() });
+
+    try {
+        await newPostMessage.save();
+        res.status(201).json(newPostMessage);
+    } catch (error) {
+        res.status(409).json({ message: error.message });
+    }
+}
+
+
+
+export const deletePost = async (req, res) => {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) return res.status(404).send('No post with that id');
+
+    await PostMessage.findByIdAndDelete(id);
+
+    res.json({ message: 'Post deleted successfully' });
+}
+
+export const updatePost = async (req, res) => {
+    const { id: _id } = req.params;
+    const post = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(_id)) return res.status(404).send('No post with that id');
+
+    const updatedPost = await PostMessage.findByIdAndUpdate(_id, { ...post, _id }, { new: true });
+
+    res.json(updatedPost);
+}

@@ -1,0 +1,15 @@
+# Dependency folders
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Secrets and environment variables
+.env
+server/.env
+
+# Build folders
+dist/
+build/
+
+# macOS system files
+.DS_Store
