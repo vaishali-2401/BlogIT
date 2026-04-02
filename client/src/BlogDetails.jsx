@@ -10,7 +10,7 @@ const BlogDetails = () => {
   useEffect(() => {
     const fetchPost = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5001/posts`);
+        const { data } = await axios.get(`https://blogit-backend-8ty7.onrender.com/posts`);
         const singlePost = data.find((p) => p._id === id);
         setPost(singlePost);
       } catch (error) {

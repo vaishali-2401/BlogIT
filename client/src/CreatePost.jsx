@@ -35,14 +35,14 @@ const CreatePost = ({ user }) => {
   try {
     if (editPost?._id) {
       // --- THIS IS THE EDIT LOGIC ---
-      await axios.patch(`http://localhost:5001/posts/${editPost._id}`, {
+      await axios.patch(`https://blogit-backend-8ty7.onrender.com/posts/${editPost._id}`, {
         ...postData,
         name: user?.result?.name
       });
       alert("Changes Saved Successfully! ✨");
     } else {
       // --- THIS IS THE NEW POST LOGIC ---
-      await axios.post('http://localhost:5001/posts', {
+      await axios.post('https://blogit-backend-8ty7.onrender.com/posts', {
         ...postData,
         name: user?.result?.name,
         creator: user?.result?._id

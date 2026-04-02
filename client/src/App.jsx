@@ -41,7 +41,7 @@ useEffect(() => {
   useEffect(() => {
     const getPosts = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5001/posts');
+        const { data } = await axios.get('https://blogit-backend-8ty7.onrender.com/posts');
         setAllPosts(data);
         setFilteredPosts(data); 
       } catch (error) {
@@ -62,7 +62,7 @@ useEffect(() => {
     e.preventDefault();
     try {
       const endpoint = isLogin ? 'signin' : 'signup';
-      const { data } = await axios.post(`http://localhost:5001/user/${endpoint}`, formData);
+      const { data } = await axios.post(`https://blogit-backend-8ty7.onrender.com/user/${endpoint}`, formData);
       localStorage.setItem('profile', JSON.stringify(data));
       alert(isLogin ? "Logged in successfully! ✅" : "Account Created! Welcome! 🚀");
       setIsModalOpen(false);

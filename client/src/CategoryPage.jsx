@@ -11,7 +11,7 @@ const CategoryPage = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5001/posts');
+        const { data } = await axios.get('https://blogit-backend-8ty7.onrender.com/posts');
         const filtered = data.filter(post => post.category === categoryName);
         setPosts(filtered);
       } catch (error) {
@@ -32,7 +32,7 @@ const CategoryPage = () => {
 
   if (window.confirm("Are you sure you want to delete this blog?")) {
     try {
-      await axios.delete(`http://localhost:5001/posts/${id}`);
+      await axios.delete(`https://blogit-backend-8ty7.onrender.com/posts/${id}`);
       alert("Blog deleted successfully! 🗑️");
       // Refresh the list without reloading the whole page
       setPosts(posts.filter((post) => post._id !== id));
